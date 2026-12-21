@@ -141,7 +141,9 @@ what goes stale.
 
 ## Verification
 
-`npm run lint` and `npm test` from the root cover both workspaces. Neither catches the two
+`npm run lint` and `npm test` from the root cover all three workspaces — `apps/web`, `apps/api`
+and `packages/shared` each carry a `test` script, and the root `test` is
+`vitest`-per-workspace (`npm test --workspaces --if-present`). Neither catches the two
 failure modes that matter here — a leak and a wrong-but-plausible position — so a change to
 the engine or the propagator is verified by **running it and watching**, not by a green suite.
 
